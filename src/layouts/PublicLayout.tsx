@@ -1,12 +1,15 @@
 import { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { siteConfig } from '../config/site.config';
+import { useAuth } from '../hooks/useAuth';
 
 type Props = {
   children: ReactNode;
 };
 
 export function AppShell({ children }: Props) {
+  const { isAuthenticated, logout } = useAuth();
+
   return (
     <div className="page-shell theme-root">
       <header className="site-header">
@@ -29,9 +32,23 @@ export function AppShell({ children }: Props) {
             <Link to={siteConfig.links.wishlist} className="ghost-button">
               Wishlist
             </Link>
-            <Link to={siteConfig.links.cart} className="button button--small">
+            <Link to={siteConfig.links.cart} className="button button--small button--secondary">
               Cart
             </Link>
+            {isAuthenticated ? (
+              <>
+                <Link to={siteConfig.links.orders} className="button button--small">
+                  Orders
+                </Link>
+                <button onClick={logout} className="button button--small button--ghost">
+                  Logout
+                </button>
+              </>
+            ) : (
+              <Link to={siteConfig.links.auth} className="button button--small">
+                Login
+              </Link>
+            )}
           </div>
         </div>
       </header>
