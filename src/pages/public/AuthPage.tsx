@@ -48,8 +48,8 @@ export default function AuthPage() {
   return (
     <div className="page-content page-center">
       <div className="auth-card">
-        <span className="eyebrow">Sign in</span>
-        <h1>OTP authentication</h1>
+        <span className="eyebrow">Secure Access</span>
+        <h1 style={{ marginBottom: 'var(--space-4)' }}>Login or Sign Up</h1>
         {step === 'request' ? (
           <form onSubmit={requestOtp} className="auth-form">
             <Input
@@ -79,8 +79,8 @@ export default function AuthPage() {
             </Button>
           </form>
         )}
-        {message && <p className="status-success">{message}</p>}
-        {error && <p className="status-error">{error}</p>}
+        {message && <p className="status-success" style={{ marginTop: 'var(--space-3)', padding: 'var(--space-3)', background: 'var(--color-surface-alt)', borderRadius: 'var(--radius-sm)' }}>{message}</p>}
+        {error && <p className="status-error" style={{ marginTop: 'var(--space-3)', padding: 'var(--space-3)', background: 'var(--color-surface-alt)', borderRadius: 'var(--radius-sm)' }}>{error}</p>}
       </div>
     </div>
   );
