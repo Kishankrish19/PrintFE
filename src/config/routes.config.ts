@@ -1,0 +1,22 @@
+export const routes = {
+  home: '/',
+  shop: '/products',
+  product: '/products/:productId',
+  featured: '/featured',
+  bestSellers: '/best-sellers',
+  category: '/categories/:categoryId',
+  wishlist: '/wishlist',
+  cart: '/cart',
+  checkout: '/checkout',
+  orders: '/orders',
+  auth: '/auth',
+  admin: {
+    base: '/admin',
+    dashboard: '/admin/dashboard',
+    products: '/admin/products',
+    productNew: '/admin/products/new',
+    productEdit: '/admin/products/:productId/edit',
+    categories: '/admin/categories',
+    banners: '/admin/banners',
+  },
+};
